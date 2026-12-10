@@ -48,29 +48,46 @@ input[type=range]{width:100%;height:40px;accent-color:var(--sum)}
 .note{font-size:14px;color:var(--mut);margin:6px 0 0}
 @media(max-width:820px){.osc{grid-template-columns:minmax(0,1fr)}.scr{border-right:0;border-bottom:1px solid var(--line);min-height:300px}}
 </style>
-<header class="band top">
+<style>
+.top h1{font-size:clamp(32px,5vw,48px);font-weight:800}
+.ttl{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;align-items:flex-end;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--pan);font-size:14px;white-space:nowrap}
+.chip b{color:var(--sum)}
+.chip.top{border-color:var(--sig);color:var(--sig);font-weight:700}.chip.ok{border-color:var(--sig)}.chip.ko{border-color:var(--sum);color:var(--sum)}
+.sheet{background:var(--pan);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 0 var(--line),0 12px 30px -18px rgba(60,50,30,.25)}
+.bar2{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.bar2 h2{font-size:24px;margin-right:auto}
+.big{font:800 clamp(26px,4vw,36px)/1 "Archivo",sans-serif;font-variant-numeric:tabular-nums}
+.exam{display:grid;gap:12px;padding:16px}
+.pq .enun{font-size:16.5px}
+.btn.sm{min-height:40px;padding:6px 12px;font-size:14px}
+.pq header .btn{margin-left:auto}
+.grade{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:14px;color:var(--mut)}
+.foot{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:14px 18px;border-top:1px solid var(--line)}
+.hist{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mj{overflow-x:auto}
+.note{font-size:14px;color:var(--mut);margin:6px 0 0}
+</style>
+<header class="band top" id="examen">
  <div class="wrap">
   <div class="ttl">
    <div>
-    <h1>Mates III · tercer parcial</h1>
-    <p class="lead">Tema 5 (series de potencias y EDO) y Tema 6 (series de Fourier): el método, lo que hay que saber, los dos exámenes del curso pasado y los boletines 5 y 6 resueltos paso a paso. Al final, dos simulacros con el mismo formato.</p>
+    <h1>Mates III · aprueba el tercer parcial</h1>
+    <p class="lead">La profesora pedirá el examen a una IA a partir de los boletines. Aquí tienes exámenes nuevos sin fin con la estructura de los dos exámenes reales: radio de convergencia, comprobar una solución, PVI por series y Fourier. Hazlo en papel con el reloj, corrige con la solución paso a paso y puntúate.</p>
    </div>
-   <div class="chips"><span class="chip"><b>Tema 5</b> radio · recurrencia · comprobar solución</span><span class="chip"><b>Tema 6</b> Fourier · par/impar · convergencia</span></div>
+   <div class="chips"><span class="chip"><b>1</b> + <b>2</b> + <b>3,5</b> + <b>3,5</b> = 10 puntos</span><span class="chip"><b>90</b> minutos</span></div>
   </div>
-  <div class="osc" aria-label="Explorador de series de Fourier">
-   <div class="scr" id="scr"><svg role="img" aria-label="Función, su extensión periódica y la suma parcial de Fourier"></svg></div>
-   <div class="ctl">
-    <div><label for="fsel">Ejercicio</label><select id="fsel"></select></div>
-    <div class="def" id="fdef"></div>
-    <div><label for="nn">Términos de la suma: N = <b id="nv"></b></label><input id="nn" type="range" min="1" max="60" value="5"></div>
-    <div class="leg"><span><i style="background:var(--sig)"></i>f y su extensión periódica</span><span><i style="background:var(--sum)"></i>suma parcial S<sub>N</sub></span></div>
-    <div><label for="x0">¿A qué converge la serie en x = ? (en múltiplos de π si p lleva π)</label><input id="x0" type="number" step="0.25" value="1"></div>
-    <div><span class="big" id="lim"></span><p class="note" id="limt"></p></div>
-   </div>
+  <div class="sheet">
+   <div class="bar2"><h2 id="examNo">Examen</h2><span class="big" id="clk">90:00</span><button class="btn" id="tgo" type="button">Empezar 90 min</button><button class="btn" id="trs" type="button">Reiniciar</button><button class="btn" id="newExam" type="button" style="background:var(--sig);color:#fff;border-color:var(--sig)">Nuevo examen</button></div>
+   <div class="exam" id="exam"></div>
+   <div class="foot"><span>Tu nota: <b class="big" id="nota">–</b> / 10</span><button class="btn" id="saveNota" type="button" disabled>Guardar nota</button><span class="note" id="notaHint"></span></div>
+   <div class="foot"><div class="hist" id="hist"></div></div>
   </div>
-  <p class="note">Fíjate en los saltos: la suma pasa por el punto medio y sobresale un poco a cada lado (aunque subas N, ese pico no desaparece). En los puntos de continuidad la serie vale f(x).</p>
+  <p class="note">Si un problema te sale mal, pulsa «Otro parecido» y repite ese tipo hasta que salga solo. Los valores cambian cada vez; las soluciones se calculan con las mismas fórmulas de los boletines.</p>
  </div>
 </header>
+
 
 <style>
 nav.scroll{display:flex;gap:4px;padding:8px max(5vw,16px);background:color-mix(in srgb,var(--bg) 94%,transparent);border-block:1px solid var(--line);white-space:nowrap;overflow-x:auto}
@@ -78,7 +95,7 @@ nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-ra
 nav a:hover{background:var(--pan)}
 @media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5;backdrop-filter:blur(6px)}}
 </style>
-<nav class="scroll" aria-label="Secciones"><a href="#progreso">Progreso</a><a href="#metodo">Método</a><a href="#chuleta">Chuleta</a><a href="#examenes">Exámenes 25/26</a><a href="#bol5">Boletín 5</a><a href="#bol6">Boletín 6</a><a href="#test">Test</a><a href="#practica">Practicar</a><a href="#simulacros">Simulacros</a></nav>
+<nav class="scroll" aria-label="Secciones"><a href="#examen">Examen</a><a href="#aprende">Aprende</a><a href="#metodo">Atajos y checklist</a><a href="#chuleta">Chuleta</a><a href="#test">Test</a><a href="#examenes">Exámenes reales</a><a href="#bol5">Boletín 5</a><a href="#bol6">Boletín 6</a><a href="#herramientas">Herramientas</a><a href="#progreso">Progreso</a></nav>
 
 <style>
 .alt{background:#f3efe6}
@@ -105,49 +122,118 @@ th{color:var(--mut);font-weight:500}
 .ex.done{border-color:var(--sig);box-shadow:inset 4px 0 0 var(--sig)}
 body.pend .ex.done{display:none}
 </style>
-<section class="band" id="progreso" style="padding-block:22px">
+
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--pan);font-weight:700}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:start}
+.tp[hidden]{display:none}
+.rec{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:18px}
+.rec h3,.wk h3{font-size:19px;margin-bottom:8px}
+.rec ol{margin:0;padding-left:22px}.rec li{margin:7px 0}
+.wk{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:18px}
+.wk .wq{font-size:15px;color:var(--mut);margin:0 0 10px}
+.ln{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:4px 16px;border-top:1px solid var(--line);padding:8px 0}
+.ln .wy{font-size:14px;color:var(--sum);margin:0;align-self:center}
+.ln>div,.ln>p{margin:0}
+@media(max-width:900px){.tp{grid-template-columns:minmax(0,1fr)}.ln{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="aprende">
  <div class="wrap">
-  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
-   <h2 style="font-size:26px">Tu progreso</h2>
-   <div class="tools" style="margin:0"><button class="btn" id="onlyPend" aria-pressed="false">Ver solo lo pendiente</button><button class="btn" id="resetProg">Borrar progreso</button></div>
+  <h2>Aprende a resolver cada problema del examen</h2>
+  <p class="lead">Los dos exámenes reales tienen siempre estos cuatro tipos. A la izquierda, la receta; a la derecha, un problema real resuelto línea a línea, con el porqué de cada paso en naranja. Es exactamente lo que tienes que escribir.</p>
+  <div class="tabs" role="tablist">
+   <button class="tab" role="tab" data-tab="tp1" aria-selected="true">1 · Radio (1 punto)</button>
+   <button class="tab" role="tab" data-tab="tp2" aria-selected="false">2 · Comprobar solución (2 puntos)</button>
+   <button class="tab" role="tab" data-tab="tp3" aria-selected="false">3 · PVI por series (3,5 puntos)</button>
+   <button class="tab" role="tab" data-tab="tp4" aria-selected="false">4 · Fourier (3,5 puntos)</button>
   </div>
-  <p class="note">Marca «Lo sé» en un ejercicio cuando lo hayas hecho tú solo, sin mirar la solución. Se guarda en este navegador. Objetivo para el sobresaliente: todo en verde, el test de teoría a 12/12 y los dos simulacros en menos de 90 minutos.</p>
-  <div class="prog" id="prog"></div>
+
+  <div class="tp" id="tp1">
+   <div class="rec"><h3>Receta</h3><ol>
+    <li>Escribe el término general <b>completo</b>, con su potencia de x.</li>
+    <li>Plantea \(L(x)=\lim\left|\frac{\text{término}_{n+1}}{\text{término}_n}\right|\) y simplifica: potencias \(\frac{b^n}{b^{n+1}}=\frac1b\), factoriales \(\frac{n!}{(n+1)!}=\frac{1}{n+1}\), polinomios → cociente de coeficientes principales.</li>
+    <li>Saca fuera del límite lo que lleva x: \(|x|\), \(x^2\) o \(|x|^3\) según la potencia.</li>
+    <li>Impón \(L&lt;1\) y despeja \(|x|\): eso es R.</li>
+    <li>Si \(L=0\) para todo x: \(R=+\infty\), \(I=\mathbb R\).</li>
+    <li>Escribe \(R\) e \(I=(-R,R)\).</li></ol>
+    <p class="tip">Lo que tiende a confundir: con \(x^{2n+1}\) el cociente da \(x^2\), así que \(R=\sqrt{\cdot}\). Y el \((-1)^n\) desaparece con el valor absoluto.</p></div>
+   <div class="wk"><h3>Examen de enero 2026 · Problema 1</h3><p class="wq">Intervalo de convergencia de \(\sum_{n\ge1}\frac{(-1)^{n+1}}{2^n(3n-2)}x^{2n+1}\)</p>
+    <div class="ln"><div class="mj">\[L(x)=\lim_{n\to\infty}\frac{|x|^{2n+3}}{2^{n+1}(3n+1)}\cdot\frac{2^n(3n-2)}{|x|^{2n+1}}\]</div><p class="wy">Término n+1: cambio n por n+1 en todo (3(n+1)−2 = 3n+1). Le doy la vuelta al de n.</p></div>
+    <div class="ln"><div class="mj">\[=\frac{x^2}{2}\lim_{n\to\infty}\frac{3n-2}{3n+1}=\frac{x^2}{2}\]</div><p class="wy">\(\frac{|x|^{2n+3}}{|x|^{2n+1}}=x^2\), \(\frac{2^n}{2^{n+1}}=\frac12\); el cociente de polinomios de igual grado → 3/3 = 1.</p></div>
+    <div class="ln"><div class="mj">\[\frac{x^2}{2}&lt;1\iff x^2&lt;2\iff|x|&lt;\sqrt2\]</div><p class="wy">Criterio del cociente: converge si L &lt; 1.</p></div>
+    <div class="ln"><p class="res">\(R=\sqrt2\), \(I=(-\sqrt2,\sqrt2)\)</p><p class="wy">Intervalo abierto, como en las diapositivas.</p></div>
+   </div>
+  </div>
+
+  <div class="tp" id="tp2" hidden>
+   <div class="rec"><h3>Receta</h3><ol>
+    <li>Pon nombre al coeficiente: \(c_n\) (por ejemplo \(c_n=\frac{(-3)^n}{n!}\)).</li>
+    <li>Deriva: \(y'=\sum_{n\ge1}nc_nx^{n-1}\), \(y''=\sum_{n\ge2}n(n-1)c_nx^{n-2}\). Ojo a dónde empiezan.</li>
+    <li>Sustituye en la ecuación metiendo las x de los coeficientes dentro de cada suma.</li>
+    <li>Corre índices para que todas lleven \(x^k\).</li>
+    <li>Agrupa el coeficiente de \(x^k\) y saca factor común.</li>
+    <li>Usa la relación entre \(c_{k+1}\) y \(c_k\) para ver que vale 0.</li>
+    <li>Concluye: todos los coeficientes son 0 → es solución.</li></ol>
+    <p class="tip">El truco del final es siempre el mismo: escribe \(c_{k+1}\) en función de \(c_k\). Con factoriales: \(\frac{1}{(k+1)!}=\frac{1}{k+1}\cdot\frac{1}{k!}\).</p></div>
+   <div class="wk"><h3>Examen de enero 2026 · Problema 2</h3><p class="wq">Comprueba que \(y=\sum_{n\ge0}\frac{(-3)^n}{n!}x^n\) es solución de \(xy''+(1+3x)y'+3y=0\).</p>
+    <div class="ln"><div class="mj">\[xy''=\sum_{n\ge2}n(n-1)c_nx^{n-1},\quad y'=\sum_{n\ge1}nc_nx^{n-1}\]</div><p class="wy">Multiplicar por x sube un grado la potencia: \(x\cdot x^{n-2}=x^{n-1}\).</p></div>
+    <div class="ln"><div class="mj">\[3xy'=\sum_{n\ge1}3nc_nx^{n},\quad 3y=\sum_{n\ge0}3c_nx^n\]</div><p class="wy">Separo \((1+3x)y'\) en \(y'+3xy'\).</p></div>
+    <div class="ln"><div class="mj">\[xy''+y'=\sum_{k\ge0}(k+1)^2c_{k+1}x^k\]</div><p class="wy">k = n − 1: \((k+1)k+(k+1)=(k+1)^2\). El término k = 0 de xy'' vale 0, por eso empiezo en 0.</p></div>
+    <div class="ln"><div class="mj">\[\text{Coef. de }x^k:\ (k+1)^2c_{k+1}+3(k+1)c_k=(k+1)\big[(k+1)c_{k+1}+3c_k\big]\]</div><p class="wy">Las dos últimas ya iban en \(x^k\): \(3kc_k+3c_k=3(k+1)c_k\).</p></div>
+    <div class="ln"><div class="mj">\[(k+1)c_{k+1}=\frac{(k+1)(-3)^{k+1}}{(k+1)!}=\frac{(-3)^{k+1}}{k!}=-3c_k\]</div><p class="wy">El paso clave: relación entre \(c_{k+1}\) y \(c_k\).</p></div>
+    <div class="ln"><p class="res">El corchete vale \(-3c_k+3c_k=0\) para todo k → y es solución.</p><p class="wy">Termina siempre con esta frase.</p></div>
+   </div>
+  </div>
+
+  <div class="tp" id="tp3" hidden>
+   <div class="rec"><h3>Receta</h3><ol>
+    <li><b>Justifica</b> que x = 0 es punto ordinario (el coeficiente de y'' no se anula en 0).</li>
+    <li>\(y=\sum a_nx^n\), deriva y sustituye.</li>
+    <li>Corre índices a \(x^k\) (atajo en la tabla de abajo).</li>
+    <li>Coeficiente de \(x^k\) = 0 y despeja \(a_{k+2}\): <b>la recurrencia</b>, con «k ≥ 0».</li>
+    <li>\(a_0=y(0)\), \(a_1=y'(0)\). Calcula \(a_2,a_3,a_4,\dots\)</li>
+    <li>Busca el patrón: o se anula un factor (polinomio), o aparece \(n!\) (término general), o piden solo los primeros términos.</li>
+    <li>Escribe la solución.</li></ol>
+    <p class="tip">Si \(a_1=0\) y la recurrencia salta de 2 en 2, todos los impares son 0. Dilo: ahorra cálculos.</p></div>
+   <div class="wk"><h3>Examen de enero 2026 · Problema 3</h3><p class="wq">\((1-x^2)y''-2xy'+20y=0,\ y(0)=-1,\ y'(0)=0\)</p>
+    <div class="ln"><p>x = 0 es punto ordinario porque \(1-x^2=1\ne0\) en x = 0.</p><p class="wy">Una línea que da puntos y casi todos olvidan.</p></div>
+    <div class="ln"><div class="mj">\[\sum_{n\ge2}n(n-1)a_nx^{n-2}-\sum_{n\ge2}n(n-1)a_nx^n-\sum_{n\ge1}2na_nx^n+\sum_{n\ge0}20a_nx^n=0\]</div><p class="wy">Sustituyo; \(x^2y''\) lleva \(x^n\) y \(xy'\) también.</p></div>
+    <div class="ln"><div class="mj">\[\sum_{k\ge0}\Big[(k+2)(k+1)a_{k+2}-\big(k(k-1)+2k-20\big)a_k\Big]x^k=0\]</div><p class="wy">Solo la primera necesita k = n − 2. Las demás empiezan en n = 1 o 2, pero sus primeros términos valen 0.</p></div>
+    <div class="ln"><div class="mj">\[a_{k+2}=\frac{(k-4)(k+5)}{(k+1)(k+2)}a_k,\quad k\ge0\]</div><p class="wy">\(k^2+k-20=(k-4)(k+5)\): factorizar deja ver cuándo se anula.</p></div>
+    <div class="ln"><div class="mj">\[a_2=-10a_0=10,\quad a_4=-\tfrac{14}{12}a_2=-\tfrac{35}{3},\quad a_6=0\]</div><p class="wy">\(a_1=0\) → impares 0. En k = 4 el factor (k − 4) anula todo lo siguiente.</p></div>
+    <div class="ln"><p class="res">\(y=-1+10x^2-\frac{35}{3}x^4\)</p><p class="wy">Recurrencia que se corta → polinomio.</p></div>
+    <p class="note" style="margin-top:10px">El otro modelo (diciembre): \((1-x)y''+xy'-y=0\) da \(a_n=\frac1{n!}\) y piden el término general; está resuelto en «Exámenes reales».</p>
+   </div>
+  </div>
+
+  <div class="tp" id="tp4" hidden>
+   <div class="rec"><h3>Receta</h3><ol>
+    <li><b>a)</b> Dibuja f e identifica p. Comprueba par/impar con la definición f(−x).</li>
+    <li><b>b)</b> Impar → solo \(b_n=\frac2p\int_0^pf\operatorname{sen}\frac{n\pi x}{p}\). Par → solo \(a_0,a_n\) con \(\frac2p\int_0^p\). Ninguna → las tres con \(\frac1p\int_{-p}^p\).</li>
+    <li>Integra tramo a tramo; por partes si hay x. Usa \(\cos n\pi=(-1)^n\), \(\operatorname{sen}n\pi=0\).</li>
+    <li><b>c)</b> Escribe la serie con \(\frac{a_0}{2}\) delante y argumento \(\frac{n\pi x}{p}\).</li>
+    <li><b>d)</b> Periodo \(T=2p\). Dibuja tres periodos. En cada salto (y en ±p si no empalma) la serie vale la media de los límites laterales.</li>
+    <li>Para un x fuera de (−p, p), resta múltiplos de 2p hasta caer dentro.</li></ol>
+    <p class="tip">Valores que salen siempre: \(\operatorname{sen}\frac{n\pi}{2}\) = 1, 0, −1, 0…; \(\cos\frac{n\pi}{2}\) = 0, −1, 0, 1…</p></div>
+   <div class="wk"><h3>Tercera prueba dic 2025 · Problema 2</h3><p class="wq">\(f=-1-x\) en (−1, 0), \(f=1-x\) en [0, 1).</p>
+    <div class="ln"><p>Para x ∈ (0, 1): \(f(-x)=-1+x=-(1-x)=-f(x)\) → impar.</p><p class="wy">Justifica con la definición, no solo con el dibujo.</p></div>
+    <div class="ln"><p>p = 1, impar → \(a_0=a_n=0\).</p><p class="wy">Ahorra dos integrales.</p></div>
+    <div class="ln"><div class="mj">\[b_n=2\int_0^1(1-x)\operatorname{sen}(n\pi x)dx=2\left[\frac{1-(-1)^n}{n\pi}-\frac{(-1)^{n+1}}{n\pi}\right]=\frac{2}{n\pi}\]</div><p class="wy">Separo en \(\int\operatorname{sen}\) y \(\int x\operatorname{sen}\) (por partes). Los \((-1)^n\) se cancelan.</p></div>
+    <div class="ln"><div class="mj">\[f(x)\sim\frac2\pi\sum_{n=1}^{\infty}\frac{\operatorname{sen}(n\pi x)}{n}\]</div><p class="wy">Con p = 1 el argumento es nπx.</p></div>
+    <div class="ln"><p>T = 2. En x = 1/2 f es continua: vale 1/2. En x = −3/2: −3/2 + 2 = 1/2 → 1/2.</p><p class="wy">Primero llevo x a (−1, 1) sumando el periodo.</p></div>
+    <div class="ln"><p class="res">En x = 0, ±2… (saltos de −1 a 1) la serie vale 0.</p><p class="wy">Punto medio del salto.</p></div>
+   </div>
+  </div>
  </div>
 </section>
 
-<section class="band alt" id="metodo">
+<section class="band" id="metodo">
  <div class="wrap">
-  <h2>Los cuatro tipos de problema y cómo se hacen</h2>
-  <p class="lead">Los dos exámenes de 25/26 repiten la misma estructura: radio/intervalo de convergencia, comprobar que una serie es solución, resolver un PVI con recurrencia y desarrollar en serie de Fourier.</p>
-  <div class="cols">
-   <div class="card"><h3>1 · Radio e intervalo (criterio del cociente)</h3><ol class="st">
-    <li>Escribe el término general completo, con su potencia de x (\(x^{n}\), \(x^{2n+1}\), \(x^{3n}\)…).</li>
-    <li>Calcula \(L(x)=\lim\limits_{n\to\infty}\left|\dfrac{\text{término}_{n+1}}{\text{término}_n}\right|\). Con \(x^{2n}\) sale \(x^2\cdot(\dots)\); con \(x^{3n}\), \(|x|^3\cdot(\dots)\).</li>
-    <li>Impón \(L(x)&lt;1\) y despeja |x|: ahí sale R.</li>
-    <li>\(L=0\) para todo x → \(R=+\infty\), \(I=\mathbb R\). \(L=+\infty\) si \(x\ne0\) → \(R=0\).</li>
-    <li>Da \(I=(-R,R)\), como en las diapositivas y las soluciones del boletín.</li></ol></div>
-   <div class="card"><h3>2 · Comprobar que una serie es solución</h3><ol class="st">
-    <li>Deriva término a término: \(y'=\sum_{n\ge1} n c_n x^{n-1}\), \(y''=\sum_{n\ge2} n(n-1)c_n x^{n-2}\). Ojo a dónde empieza cada suma.</li>
-    <li>Sustituye y mete las x de los coeficientes dentro de cada suma.</li>
-    <li>Corre índices para que todas lleven \(x^k\).</li>
-    <li>Agrupa y demuestra que cada coeficiente vale 0 usando la relación entre \(c_{k+1}\) y \(c_k\) (por ejemplo \(\frac{(-3)^{k+1}}{(k+1)!}=\frac{-3}{k+1}\cdot\frac{(-3)^k}{k!}\)).</li>
-    <li>Si sobra un término suelto (k = 0), cuéntalo aparte.</li></ol></div>
-   <div class="card"><h3>3 · PVI por series de potencias</h3><ol class="st">
-    <li>Justifica: \(x=0\) es <b>punto ordinario</b> (el coeficiente de y'' no se anula en 0) → hay dos soluciones en serie de potencias centradas en 0.</li>
-    <li>\(y=\sum a_nx^n\), deriva, sustituye y corre índices a \(x^k\).</li>
-    <li>Separa los primeros k (k = 0, a veces k = 1) y escribe el caso general.</li>
-    <li>Despeja la <b>relación de recurrencia</b> \(a_{k+2}=\dots\)</li>
-    <li>\(a_0=y(0)\), \(a_1=y'(0)\). Calcula \(a_2,a_3,\dots\) y busca el patrón (término general) o mira si se anula y queda un polinomio.</li>
-    <li>Escribe la solución completa.</li></ol></div>
-   <div class="card"><h3>4 · Serie de Fourier en (−p, p)</h3><ol class="st">
-    <li>Dibuja f e identifica p (mitad del intervalo).</li>
-    <li>Mira si es <b>par</b> (solo cosenos, \(b_n=0\)) o <b>impar</b> (solo senos, \(a_0=a_n=0\)). Te ahorra la mitad del examen.</li>
-    <li>Calcula \(a_0,a_n,b_n\) por tramos; usa \(\cos n\pi=(-1)^n\), \(\operatorname{sen} n\pi=0\).</li>
-    <li>Escribe la serie con \(\frac{a_0}{2}\) delante.</li>
-    <li>La serie converge a la extensión periódica de periodo \(T=2p\); en un salto, a la media de los límites laterales; en \(\pm p\), a \(\frac{f(-p^+)+f(p^-)}{2}\).</li>
-    <li>Para un punto fuera de (−p, p), réstale múltiplos de 2p.</li></ol></div>
-  </div>
+  <h2>Atajos y checklist</h2>
+  <p class="lead">La tabla para correr índices sin equivocarte y la lista de fallos que restan puntos. Repásala antes de cada examen.</p>
   <div class="card" style="margin-top:24px"><h3>Atajo para correr índices: coeficiente de \(x^k\) de cada término</h3>
    <div class="tbl"><table>
     <thead><tr><th>Término</th><th>Coef. de \(x^k\)</th><th>Término</th><th>Coef. de \(x^k\)</th></tr></thead>
@@ -189,7 +275,7 @@ body.pend .ex.done{display:none}
 @media(max-width:960px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.grid3{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="chuleta">
+<section class="band alt" id="chuleta">
  <div class="wrap">
   <h2>Chuleta de teoría (de las diapositivas)</h2>
   <div class="grid3">
@@ -259,7 +345,7 @@ details[open]>summary::before{content:"−"}
 .why{font-size:14px;color:var(--mut);margin:8px 0 0;display:none}.q.ans .why{display:block}
 .qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,30em),1fr));gap:12px;margin-top:18px}
 </style>
-<section class="band alt" id="test">
+<section class="band" id="test">
  <div class="wrap">
   <div style="display:flex;flex-wrap:wrap;gap:10px 20px;align-items:flex-end;justify-content:space-between">
    <div><h2>Test rápido de teoría</h2><p class="lead">12 preguntas que hay que tener automatizadas. Al elegir te dice si aciertas y por qué. El orden cambia cada vez.</p></div>
@@ -269,9 +355,9 @@ details[open]>summary::before{content:"−"}
  </div>
 </section>
 
-<section class="band" id="examenes">
+<section class="band alt" id="examenes">
  <div class="wrap">
-  <h2>Los dos exámenes de 25/26, resueltos</h2>
+  <h2>Los dos exámenes reales de 25/26, resueltos</h2>
   <p class="lead">Tercera prueba de Diseño (18-12-2025) y tercera parte de la primera convocatoria (15-01-2026). Intenta cada uno con reloj (unos 90 min) y luego despliega.</p>
   <div class="tools"><button class="btn" data-open="examenes">Abrir todas las soluciones</button></div>
 
@@ -364,7 +450,7 @@ details[open]>summary::before{content:"−"}
  </div>
 </section>
 
-<section class="band alt" id="bol5">
+<section class="band" id="bol5">
  <div class="wrap">
   <h2>Boletín 5 · series de potencias y EDO</h2>
   <p class="lead">Todos los resultados coinciden con las soluciones del boletín. En los PVI pongo la recurrencia (lo que más puntúa) y cómo salen los coeficientes.</p>
@@ -417,7 +503,7 @@ details[open]>summary::before{content:"−"}
  </div>
 </section>
 
-<section class="band" id="bol6">
+<section class="band alt" id="bol6">
  <div class="wrap">
   <h2>Boletín 6 · series de Fourier</h2>
   <p class="lead">Comprobado numéricamente cada coeficiente. Dos soluciones del boletín tienen una errata; lo marco donde toca.</p>
@@ -456,19 +542,24 @@ details[open]>summary::before{content:"−"}
 @media(max-width:900px){.pr2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.fl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<section class="band alt" id="practica">
+<section class="band" id="herramientas">
  <div class="wrap">
-  <h2>Practica sin límite</h2>
-  <p class="lead">Un generador de PVI nuevos cada vez (el problema de 3.5 puntos) y un comprobador de coeficientes de Fourier para verificar tus resultados en cualquier ejercicio.</p>
-  <div class="pr2">
-   <div class="card"><h3>Generador de PVI por series</h3>
-    <p class="note">Saca la recurrencia y los coeficientes \(a_2\) a \(a_5\) a mano. Escribe fracciones como 1/6 o −2/3.</p>
-    <div class="ode" id="ode"></div>
-    <div class="fl" id="fl"></div>
-    <div class="tools" style="margin-top:4px"><button class="btn" id="chk">Comprobar</button><button class="btn" id="showRec">Ver recurrencia</button><button class="btn" id="showSol">Ver solución</button><button class="btn" id="newP">Otro PVI</button></div>
-    <div class="msg" id="pmsg"></div>
+  <h2>Herramientas para comprobar tus resultados</h2>
+  <p class="lead">El explorador dibuja la serie de Fourier y te dice a qué converge en cualquier punto. El comprobador calcula los coeficientes de cualquier función por tramos para verificar tus fórmulas.</p>
+  <div style="margin-top:20px"><div class="osc" aria-label="Explorador de series de Fourier">
+   <div class="scr" id="scr"><svg role="img" aria-label="Función, su extensión periódica y la suma parcial de Fourier"></svg></div>
+   <div class="ctl">
+    <div><label for="fsel">Ejercicio</label><select id="fsel"></select></div>
+    <div class="def" id="fdef"></div>
+    <div><label for="nn">Términos de la suma: N = <b id="nv"></b></label><input id="nn" type="range" min="1" max="60" value="5"></div>
+    <div class="leg"><span><i style="background:var(--sig)"></i>f y su extensión periódica</span><span><i style="background:var(--sum)"></i>suma parcial S<sub>N</sub></span></div>
+    <div><label for="x0">¿A qué converge la serie en x = ? (en múltiplos de π si p lleva π)</label><input id="x0" type="number" step="0.25" value="1"></div>
+    <div><span class="big" id="lim"></span><p class="note" id="limt"></p></div>
    </div>
-   <div class="card"><h3>Comprobador de coeficientes de Fourier</h3>
+  </div>
+  </div>
+  <p class="note">Fíjate en los saltos: la suma pasa por el punto medio y sobresale un poco a cada lado (aunque subas N, ese pico no desaparece). En los puntos de continuidad la serie vale f(x).</p>
+  <div style="margin-top:22px;max-width:760px"><div class="card"><h3>Comprobador de coeficientes de Fourier</h3>
     <p class="note">Escribe f por tramos (usa x, pi, sen o sin, cos, abs, sqrt, exp, ^). Calcula \(a_0\), \(a_n\) y \(b_n\) numéricamente para n = 1…6 y los compara con tu fórmula. Viene cargado el problema 4 de enero.</p>
     <div class="pc"><label class="lab" for="pp" style="margin:0">p =</label><input id="pp" value="2*pi" style="grid-column:2/4"></div>
     <div class="pc"><span class="lab">desde</span><span class="lab">hasta</span><span class="lab">f(x)</span></div>
@@ -478,39 +569,17 @@ details[open]>summary::before{content:"−"}
     <div class="tools" style="margin-top:4px"><button class="btn" id="calc">Calcular</button><button class="btn" id="addP">Añadir tramo</button><button class="btn" id="delP">Quitar tramo</button></div>
     <div class="msg" id="fmsg"></div>
     <div class="tbl" id="ftab"></div>
-   </div>
-  </div>
+   </div></div>
  </div>
 </section>
-
-<section class="band" id="simulacros">
+<section class="band alt" id="progreso" style="padding-block:22px">
  <div class="wrap">
-  <h2>Dos simulacros con el formato del examen</h2>
-  <p class="lead">Variantes de los ejercicios de clase con la misma estructura (radio, comprobar solución, PVI, Fourier). Resultados comprobados.</p>
-  <div class="tools"><button class="btn" data-open="simulacros">Abrir todas las soluciones</button><span class="big" id="clk" style="margin-left:auto">90:00</span><button class="btn" id="tgo">Empezar 90 min</button><button class="btn" id="trs">Reiniciar</button></div>
-  <p class="note">Hazlo como el examen: sin apuntes, con reloj, y corrige con las soluciones. Puntúa con la misma escala (1 + 2 + 3.5 + 3.5).</p>
-  <h3 class="h3s">Simulacro A</h3>
-  <div class="exs">
-   <article class="ex"><header><span class="num">A1</span><h3>Intervalo de convergencia</h3><span class="pts">1 punto</span></header><p class="enun">\(\displaystyle\sum_{n\ge0}\frac{(-1)^n}{4^n(n+1)}x^{2n}\)</p>
-    <details><summary>Ver solución</summary><div class="sol"><p>\(L=\frac{x^2}{4}\lim\frac{n+1}{n+2}=\frac{x^2}{4}&lt;1\)</p><p class="res">\(R=2,\ I=(-2,2)\)</p></div></details></article>
-   <article class="ex"><header><span class="num">A2</span><h3>Comprobar solución</h3><span class="pts">2 puntos</span></header><p class="enun">\(y=\sum_{n\ge0}\frac{(-1)^n}{2^nn!}x^{2n}\) es solución de \(y''+xy'+y=0\).</p>
-    <details><summary>Ver solución</summary><div class="sol"><p>\(c_n=\frac{(-1)^n}{2^nn!}\). \(y''=\sum_{m\ge0}(2m+2)(2m+1)c_{m+1}x^{2m}\), \(xy'=\sum_{m\ge0}2mc_mx^{2m}\), \(y=\sum c_mx^{2m}\).</p><p>Coeficiente: \((2m+1)\big[(2m+2)c_{m+1}+c_m\big]\), y \((2m+2)c_{m+1}=\frac{2(m+1)(-1)^{m+1}}{2^{m+1}(m+1)!}=-c_m\).</p><p class="res">Todo 0 ✓</p></div></details></article>
-   <article class="ex"><header><span class="num">A3</span><h3>PVI</h3><span class="pts">3.5 puntos</span></header><p class="enun">\((1+x^2)y''+2xy'-6y=0,\ y(0)=1,\ y'(0)=0\).</p>
-    <details><summary>Ver solución</summary><div class="sol"><p>\((k+2)(k+1)a_{k+2}+\big(k(k-1)+2k-6\big)a_k=0\)</p><p class="res">\(a_{k+2}=-\dfrac{(k+3)(k-2)}{(k+1)(k+2)}a_k\)</p><p>\(a_1=0\) → impares 0. \(a_2=-\frac{3(-2)}{2}a_0=3\), \(a_4=-\frac{5\cdot0}{12}a_2=0\).</p><p class="res">\(y=1+3x^2\) (compruébalo sustituyendo: sale 0).</p></div></details></article>
-   <article class="ex"><header><span class="num">A4</span><h3>Fourier</h3><span class="pts">3.5 puntos</span></header><p class="enun">\(f(x)=0\) en \((-\pi,0)\), \(f(x)=x\) en \([0,\pi)\). a) ¿Par o impar? b) Serie. c) Periodo. d) Valor en x = π y x = 3π/2.</p>
-    <details><summary>Ver solución</summary><div class="sol"><p>a) Ni par ni impar. p = π.</p><p>\(a_0=\frac1\pi\int_0^\pi x=\frac\pi2\), \(a_n=\frac1\pi\int_0^\pi x\cos nx=\frac{(-1)^n-1}{\pi n^2}\), \(b_n=\frac1\pi\int_0^\pi x\operatorname{sen}nx=\frac{(-1)^{n+1}}{n}\).</p><p class="res">\(\dfrac\pi4+\displaystyle\sum\left[\frac{(-1)^n-1}{\pi n^2}\cos nx+\frac{(-1)^{n+1}}{n}\operatorname{sen}nx\right]\), periodo 2π</p><p class="res">x = π: \(\frac{f(-\pi^+)+f(\pi^-)}{2}=\frac{0+\pi}{2}=\frac\pi2\). x = 3π/2 ≡ −π/2 → 0.</p></div></details></article>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+   <h2 style="font-size:26px">Tu progreso</h2>
+   <div class="tools" style="margin:0"><button class="btn" id="onlyPend" aria-pressed="false">Ver solo lo pendiente</button><button class="btn" id="resetProg">Borrar progreso</button></div>
   </div>
-  <h3 class="h3s">Simulacro B</h3>
-  <div class="exs">
-   <article class="ex"><header><span class="num">B1</span><h3>Intervalo de convergencia</h3><span class="pts">1 punto</span></header><p class="enun">\(\displaystyle\sum_{n\ge1}\frac{n}{8^n}x^{3n}\)</p>
-    <details><summary>Ver solución</summary><div class="sol"><p>\(L=\frac{|x|^3}{8}\lim\frac{n+1}{n}=\frac{|x|^3}{8}&lt;1\iff|x|&lt;2\)</p><p class="res">\(R=2,\ I=(-2,2)\)</p></div></details></article>
-   <article class="ex"><header><span class="num">B2</span><h3>Comprobar solución</h3><span class="pts">2 puntos</span></header><p class="enun">\(y=\sum_{n\ge0}3^nx^n\) es solución de \((1-3x)y''-6y'=0\) en (−1/3, 1/3).</p>
-    <details><summary>Ver solución</summary><div class="sol"><p>Coeficiente de \(x^k\): \((k+2)(k+1)3^{k+2}-3(k+1)k\,3^{k+1}-6(k+1)3^{k+1}\)</p><p class="res">\(=(k+1)3^{k+2}\big[(k+2)-k-2\big]=0\) ✓</p></div></details></article>
-   <article class="ex"><header><span class="num">B3</span><h3>PVI con término general</h3><span class="pts">3.5 puntos</span></header><p class="enun">\(y''-2xy'-2y=0,\ y(0)=1,\ y'(0)=0\). Recurrencia, término general y solución.</p>
-    <details><summary>Ver solución</summary><div class="sol"><p>\((k+2)(k+1)a_{k+2}-2ka_k-2a_k=0\)</p><p class="res">\(a_{k+2}=\dfrac{2}{k+2}a_k\)</p><p>\(a_1=0\) → impares 0. \(a_2=1,\ a_4=\frac12,\ a_6=\frac16,\ a_8=\frac1{24}\) → \(a_{2n}=\frac1{n!}\) (si \(a_{2n}=\frac1{n!}\), \(a_{2n+2}=\frac{2}{2n+2}\cdot\frac1{n!}=\frac1{(n+1)!}\)).</p><p class="res">\(y=\displaystyle\sum_{n\ge0}\frac{x^{2n}}{n!}\ \ (=e^{x^2})\)</p></div></details></article>
-   <article class="ex"><header><span class="num">B4</span><h3>Fourier</h3><span class="pts">3.5 puntos</span></header><p class="enun">\(f(x)=x^2\) en (−1, 1). a) ¿Par o impar? b) Serie. c) Periodo y gráfica en (−3, 3). d) Valor en x = 1 y x = 5/2.</p>
-    <details><summary>Ver solución</summary><div class="sol"><p>a) Par → \(b_n=0\). p = 1. \(a_0=2\int_0^1x^2=\frac23\), \(a_n=2\int_0^1x^2\cos n\pi x\,dx=\frac{4(-1)^n}{n^2\pi^2}\).</p><p class="res">\(\dfrac13+\dfrac4{\pi^2}\displaystyle\sum\frac{(-1)^n}{n^2}\cos(n\pi x)\), periodo 2 (parábolas repetidas, continua)</p><p class="res">x = 1: \(\frac{1+1}{2}=1\). x = 5/2 ≡ 1/2: \(\frac14\).</p></div></details></article>
-  </div>
+  <p class="note">Marca «Lo sé» en un ejercicio cuando lo hayas hecho tú solo, sin mirar la solución. Se guarda en este navegador. Objetivo para el sobresaliente: todo en verde, el test de teoría a 12/12 y tres exámenes seguidos por encima de 9.</p>
+  <div class="prog" id="prog"></div>
  </div>
 </section>
 
@@ -571,7 +640,7 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v)
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- 4. Progreso ---------- */
-const SECS=[['examenes','Exámenes 25/26'],['bol5','Boletín 5'],['bol6','Boletín 6'],['simulacros','Simulacros']];
+const SECS=[['examenes','Exámenes reales'],['bol5','Boletín 5'],['bol6','Boletín 6']];
 let done=store.get('m3prog',{});
 SECS.forEach(([sid])=>{document.querySelectorAll('#'+sid+' .ex').forEach((ex,i)=>{const id=sid+'-'+i;ex.dataset.pid=id;const b=document.createElement('button');b.className='know';b.type='button';ex.querySelector('header').appendChild(b);
  b.addEventListener('click',()=>{done[id]=!done[id];if(!done[id])delete done[id];store.set('m3prog',done);paint()})})});
@@ -614,41 +683,6 @@ $('qs').addEventListener('click',e=>{const b=e.target.closest('.op');if(!b)retur
  $('score').textContent=score+' / '+Q.length+(answered===Q.length?(score===Q.length?' · ¡perfecto!':' · repite'):'')});
 $('newTest').addEventListener('click',buildTest);buildTest();
 
-/* ---------- 1. Generador de PVI ---------- */
-const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
-const fr=(n,d=1)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d);return{n:n/g,d:d/g}};
-const add=(a,b)=>fr(a.n*b.d+b.n*a.d,a.d*b.d),mul=(a,b)=>fr(a.n*b.n,a.d*b.d),eq=(a,b)=>a.n*b.d===b.n*a.d;
-const fs=a=>a.d===1?String(a.n):a.n+'/'+a.d;
-const ft=a=>a.d===1?String(a.n):(a.n<0?'-':'')+'\\frac{'+Math.abs(a.n)+'}{'+a.d+'}';
-const ri=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1));
-let P=null;
-function polyTex(cs,v){/* cs: [[coef,pow]] */let s='';cs.forEach(([c,p])=>{if(!c)return;const mon=p===0?'':(p===1?v:v+'^{'+p+'}');let t=(Math.abs(c)===1&&p>0)?'':String(Math.abs(c));s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+t+mon});return s||'0'}
-function newP(){
- let b,g,e,z;do{b=ri(-1,1);g=ri(-1,1);e=ri(-4,4);z=ri(-6,6)}while((b===0&&g===0&&e===0)||z===0);
- const y0=[-2,-1,1,2,3][ri(0,4)],y1=ri(-1,2);
- const a=[fr(y0),fr(y1)];
- for(let k=0;k<12;k++){const t1=mul(fr(b*k*(k+1)),a[k+1]),t2=mul(fr(g*k*k+(e-g)*k+z),a[k]);a.push(mul(add(t1,t2),fr(-1,(k+1)*(k+2))))}
- P={b,g,e,z,y0,y1,a};
- const lead=(b||g)?'('+polyTex([[1,0],[b,1],[g,2]],'x')+')y\'\'':'y\'\'';
- const t2=e?(e<0?' - ':' + ')+(Math.abs(e)===1?'':Math.abs(e))+'xy\'':'';
- const t3=(z<0?' - ':' + ')+(Math.abs(z)===1?'':Math.abs(z))+'y';
- $('ode').innerHTML='\\['+lead+t2+t3+'=0,\\quad y(0)='+y0+',\\ y\'(0)='+y1+'\\]';
- $('fl').innerHTML=[2,3,4,5].map(i=>`<div><label for="c${i}">\\(a_${i}\\)</label><input id="c${i}" inputmode="text" autocomplete="off"></div>`).join('');
- $('pmsg').innerHTML='';tset($('ode'));tset($('fl'))}
-const parseF=s=>{s=String(s).trim().replace(/−/g,'-').replace(/\s/g,'');if(!s)return null;const m=s.match(/^(-?\d+)(?:\/(-?\d+))?$/);if(!m)return'bad';const d=m[2]?+m[2]:1;if(d===0)return'bad';return fr(+m[1],d)};
-function recTex(){const {b,g,e,z}=P;const Qk=polyTex([[g,2],[e-g,1],[z,0]],'k');let num='';
- if(b)num+=(b<0?'-':'')+'k(k+1)\\,a_{k+1} + ';num+='('+Qk+')\\,a_k';
- return '\\[a_{k+2}=-\\frac{'+num+'}{(k+1)(k+2)},\\quad k\\ge0\\]'}
-$('chk').addEventListener('click',()=>{let ok=0,bad=0;[2,3,4,5].forEach(i=>{const inp=$('c'+i),v=parseF(inp.value);inp.classList.remove('ok','ko');if(v===null)return;if(v==='bad'||!eq(v,P.a[i])){inp.classList.add('ko');bad++}else{inp.classList.add('ok');ok++}});
- $('pmsg').textContent=ok===4?'¡Todo bien! Pide otro PVI o escribe la solución completa.':(bad?'Hay coeficientes mal (en rojo). Revisa la recurrencia: pulsa «Ver recurrencia» si te atascas.':'Rellena los cuatro coeficientes.')});
-$('showRec').addEventListener('click',()=>{$('pmsg').innerHTML='Coeficiente de \\(x^k\\): \\((k+2)(k+1)a_{k+2}'+(P.b?(P.b<0?' - ':' + ')+'(k+1)k\\,a_{k+1}':'')+' + ('+polyTex([[P.g,2],[P.e-P.g,1],[P.z,0]],'k')+')a_k=0\\)'+recTex();tset($('pmsg'))});
-$('showSol').addEventListener('click',()=>{const a=P.a;let last=11;while(last>0&&a[last].n===0)last--;const poly=last<=7;const N=poly?last:5;
- const terms=[];for(let i=0;i<=N;i++){if(a[i].n===0)continue;const c=a[i];const abs=fr(Math.abs(c.n),c.d);const ct=(abs.n===1&&abs.d===1&&i>0)?'':ft(abs);terms.push((c.n<0?'-':'+')+ct+(i===0?'':i===1?'x':'x^{'+i+'}'))}
- let s=terms.join(' ').replace(/^\+/,'');
- $('pmsg').innerHTML=recTex()+'\\[y(x)='+(s||'0')+(poly?'':' + \\cdots')+'\\]'+(poly?'<span class="note">La recurrencia se anula: la solución es un polinomio.</span>':'');
- [2,3,4,5].forEach(i=>{$('c'+i).value=fs(P.a[i])});tset($('pmsg'))});
-$('newP').addEventListener('click',newP);newP();
-
 /* ---------- 2. Comprobador de Fourier ---------- */
 const comp=(src,vars)=>{let e=String(src).toLowerCase().replace(/−/g,'-').replace(/\bsen\b/g,'sin').replace(/\bpi\b/g,'PI').replace(/π/g,'PI').replace(/\^/g,'**');
  e=e.replace(/(^|[(,*\/+])\s*-\s*/g,'$1(-1)*');
@@ -674,6 +708,278 @@ $('calc').addEventListener('click',()=>{const msg=$('fmsg');msg.textContent='';$
   msg.textContent=(fa||fb)?'✓ = tu fórmula coincide; ✗ = no coincide (entre paréntesis lo que da tu fórmula).':'Escribe tu fórmula de a_n o b_n arriba para que la compare.';
  }catch(err){msg.textContent='No he podido calcular: '+(err.message||'revisa la sintaxis')+'. Ejemplos válidos: 2*pi, -x/2+pi/2, sen(x), abs(x), x^2.'}});
 $('fb').value='2*(-1)^(n+1)/n + 4*sen(n*pi/2)/(pi*n^2)';$('fa').value='0';$('calc').click();
+}
+/* ===== Generador de exámenes (lógica pura + render) ===== */
+const G=(()=>{
+const PI=Math.PI;
+const ri=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
+const fr=(n,d=1)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d);return{n:n/g,d:d/g}};
+const add=(a,b)=>fr(a.n*b.d+b.n*a.d,a.d*b.d),mul=(a,b)=>fr(a.n*b.n,a.d*b.d);
+const fracT=(n,d,suf='')=>{const s=n<0?'-':'';n=Math.abs(n);if(d===1)return s+((n===1&&suf)?'':n)+suf;return s+'\\frac{'+((n===1&&suf)?'':n)+suf+'}{'+d+'}'};
+const ft=a=>fracT(a.n,a.d);
+/* número -> TeX exacto (racional, ·π o ·π²) */
+function valT(v){if(Math.abs(v)<1e-9)return'0';const D=[1,2,3,4,6,8,9,12,16];
+ for(const[sc,suf]of[[1,''],[PI,'\\pi'],[PI*PI,'\\pi^2']])for(const d of D){const k=v/sc*d;if(Math.abs(k-Math.round(k))<1e-7)return fracT(Math.round(k),d,suf)}
+ return v.toFixed(4)}
+/* polinomio en variable v: cs=[[coef,potencia],...] */
+function polyT(cs,v){let s='';cs.forEach(([c,p])=>{if(!c)return;const mon=p===0?'':(p===1?v:v+'^{'+p+'}');const t=(Math.abs(c)===1&&p>0)?'':String(Math.abs(c));s+=(s?(c<0?' - ':' + '):(c<0?'-':''))+t+mon});return s||'0'}
+const kk=k=>k===1?'':String(k);
+
+/* ---------- P1: radio e intervalo ---------- */
+const powX=(m,r)=>{const e=(m===1?'':m)+'n'+(r?'+'+r:'');return e==='n'?'x^n':'x^{'+e+'}'};
+const absX=m=>m===1?'|x|':(m===2?'x^2':'|x|^{'+m+'}');
+const rootT=(b,m)=>{if(m===1)return String(b);const r=Math.round(Math.pow(b,1/m));if(Math.pow(r,m)===b)return String(r);return m===2?'\\sqrt{'+b+'}':'\\sqrt['+m+']{'+b+'}'};
+function genP1(){
+ const t=pick(['R1','R1','R2','R3','R4','R5']);const m=pick([1,2,2,3]),r=pick([0,0,1]);
+ let term,steps=[],R,L;
+ if(t==='R1'){const b=pick([2,3,4,5,8,9]),a=ri(1,3),c=ri(1-a,3),alt=Math.random()<.7;
+  const den=(b===1?'':b+'^n')+'('+polyT([[a,1],[c,0]],'n')+')';
+  term=(alt?'\\frac{(-1)^{n}}{'+den+'}':'\\frac{1}{'+den+'}')+powX(m,r);
+  L='\\frac{'+absX(m)+'}{'+b+'}';
+  steps.push('\\[L(x)=\\lim_{n\\to\\infty}\\frac{|x|^{'+polyT([[m,1],[m+r,0]],'n')+'}}{'+b+'^{n+1}('+polyT([[a,1],[a+c,0]],'n')+')}\\cdot\\frac{'+b+'^n('+polyT([[a,1],[c,0]],'n')+')}{|x|^{'+polyT([[m,1],[r,0]],'n')+'}}=\\frac{'+absX(m)+'}{'+b+'}\\lim_{n\\to\\infty}\\frac{'+polyT([[a,1],[c,0]],'n')+'}{'+polyT([[a,1],[a+c,0]],'n')+'}='+L+'\\]');
+  steps.push('Al dividir, el \\((-1)^n\\) desaparece con el valor absoluto, de las potencias de x solo queda \\('+absX(m)+'\\) y el cociente de polinomios tiende a 1.');
+  steps.push('\\['+L+'<1\\iff '+(m===1?'':absX(m)+'<'+b+'\\iff')+'|x|<'+rootT(b,m)+'\\]');R=rootT(b,m)}
+ else if(t==='R2'){const b=pick([2,3,4,5,8]),j=ri(1,2);
+  term='\\frac{n'+(j>1?'^{'+j+'}':'')+'}{'+b+'^n}'+powX(m,0);L='\\frac{'+absX(m)+'}{'+b+'}';
+  steps.push('\\[L(x)=\\lim_{n\\to\\infty}\\frac{(n+1)'+(j>1?'^{'+j+'}':'')+'\\,|x|^{'+(m===1?'':m)+'(n+1)}}{'+b+'^{n+1}}\\cdot\\frac{'+b+'^n}{n'+(j>1?'^{'+j+'}':'')+'|x|^{'+(m===1?'':m)+'n}}=\\frac{'+absX(m)+'}{'+b+'}\\lim_{n\\to\\infty}\\left(\\frac{n+1}{n}\\right)'+(j>1?'^{'+j+'}':'')+'='+L+'\\]');
+  steps.push('\\['+L+'<1\\iff|x|<'+rootT(b,m)+'\\]');R=rootT(b,m)}
+ else if(t==='R3'){const b=pick([1,2,3,4]);
+  term='\\frac{'+(Math.random()<.5?'(-1)^n':'1')+'}{'+(b>1?b+'^n\\,':'')+'n!}'+powX(m,r);
+  steps.push('\\[L(x)=\\lim_{n\\to\\infty}\\frac{|x|^{'+(m===1?'':m)+'(n+1)'+(r?'+'+r:'')+'}}{'+(b>1?b+'^{n+1}':'')+'(n+1)!}\\cdot\\frac{'+(b>1?b+'^n':'')+'n!}{|x|^{'+(m===1?'':m)+'n'+(r?'+'+r:'')+'}}=\\lim_{n\\to\\infty}\\frac{'+absX(m)+'}{'+(b>1?b:'')+'(n+1)}=0\\]');
+  steps.push('L = 0 < 1 para todo x: converge en todo ℝ. Recuerda: \\(\\frac{n!}{(n+1)!}=\\frac{1}{n+1}\\).');R='+\\infty'}
+ else if(t==='R4'){const b=pick([1,2,3,4,8]);
+  term='\\frac{(2n)!}{'+(b>1?b+'^n':'')+'(n!)^2}x^n';
+  steps.push('\\[L(x)=\\lim_{n\\to\\infty}\\frac{(2n+2)!}{'+(b>1?b+'^{n+1}':'')+'((n+1)!)^2}\\cdot\\frac{'+(b>1?b+'^n':'')+'(n!)^2}{(2n)!}|x|=\\frac{|x|}{'+(b>1?b:'1')+'}\\lim_{n\\to\\infty}\\frac{(2n+2)(2n+1)}{(n+1)^2}=\\frac{4|x|}{'+b+'}\\]');
+  steps.push('\\(\\frac{(2n+2)!}{(2n)!}=(2n+2)(2n+1)\\) y \\(\\frac{(n!)^2}{((n+1)!)^2}=\\frac{1}{(n+1)^2}\\). El límite de \\(\\frac{4n^2+\\dots}{n^2+\\dots}\\) es 4.');
+  steps.push('\\[\\frac{4|x|}{'+b+'}<1\\iff|x|<'+fracT(b/gcd(b,4),4/gcd(b,4))+'\\]');R=fracT(b/gcd(b,4),4/gcd(b,4))}
+ else{const b=pick([1,2,3,4]);
+  term='\\frac{(n!)^2'+(b>1?'\\,'+b+'^n':'')+'}{(2n)!}x^{2n}';
+  const Rv=b===1?'2':(b===4?'1':'\\frac{2}{\\sqrt{'+b+'}}');
+  steps.push('\\[L(x)=\\lim_{n\\to\\infty}\\frac{((n+1)!)^2'+(b>1?b+'^{n+1}':'')+'}{(2n+2)!}\\cdot\\frac{(2n)!}{(n!)^2'+(b>1?b+'^n':'')+'}x^2='+(b>1?b:'')+'x^2\\lim_{n\\to\\infty}\\frac{(n+1)^2}{(2n+2)(2n+1)}=\\frac{'+(b>1?b:'')+'x^2}{4}\\]');
+  steps.push('\\[\\frac{'+(b>1?b:'')+'x^2}{4}<1\\iff x^2<'+fracT(4/gcd(4,b),b/gcd(4,b))+'\\iff|x|<'+Rv+'\\]');R=Rv}
+ const I=R==='+\\infty'?'\\mathbb{R}':'\\left(-'+R+','+R+'\\right)';
+ const start=(t==='R1'||t==='R2')?1:0;
+ return{type:1,pts:1,title:'Radio e intervalo de convergencia',
+  enun:'Determina el radio y el intervalo de convergencia de la serie \\[\\sum_{n='+start+'}^{\\infty}'+term+'\\]',
+  steps:['<b>Criterio del cociente</b> sobre el término completo, con su potencia de x:'].concat(steps),
+  ans:'\\(R='+R+'\\), \\(I='+I+'\\)'+(R==='+\\infty'?'':' (como en las diapositivas, el intervalo abierto; el temario no estudia los extremos).')}
+}
+
+/* ---------- P2: comprobar solución ---------- */
+const pw=(a,e)=>a===1?'':(a<0?'('+a+')':a)+'^{'+e+'}';
+function genP2(){
+ const t=pick(['C1','C2','C3','C4','C5']);let y,eq,I,st;
+ if(t==='C1'){const a=pick([2,3,4,5]);y='\\sum_{n\\ge0}'+a+'^n x^n';eq='(1-'+a+'x)y\'\'-'+2*a+'y\'=0';I='\\left(-\\frac1{'+a+'},\\frac1{'+a+'}\\right)';
+  st=['\\[y\'=\\sum_{n\\ge1}n\\,'+a+'^nx^{n-1},\\qquad y\'\'=\\sum_{n\\ge2}n(n-1)'+a+'^nx^{n-2}\\]',
+   'Llevo cada término a \\(x^k\\) (k = n − 2 en \\(y\'\'\\), k = n − 1 en \\(xy\'\'\\) e \\(y\'\\)):',
+   '\\[y\'\'=\\sum_{k\\ge0}(k+2)(k+1)'+a+'^{k+2}x^k,\\quad '+a+'xy\'\'=\\sum_{k\\ge1}(k+1)k\\,'+a+'^{k+2}x^k,\\quad '+2*a+'y\'=\\sum_{k\\ge0}2(k+1)'+a+'^{k+2}x^k\\]',
+   'La segunda suma puede empezar en k = 0 porque ese término vale 0. Coeficiente de \\(x^k\\):',
+   '\\[(k+1)'+a+'^{k+2}\\big[(k+2)-k-2\\big]=0\\quad\\forall k\\ge0\\]']}
+ else if(t==='C2'){const a=pick([2,3,4,5]);y='\\sum_{n\\ge0}\\frac{(-'+a+')^n}{n!}x^n';eq='xy\'\'+(1+'+a+'x)y\'+'+a+'y=0';I='\\mathbb{R}';
+  st=['Llamo \\(c_n=\\frac{(-'+a+')^n}{n!}\\). \\(y\'=\\sum_{n\\ge1}nc_nx^{n-1}\\), \\(y\'\'=\\sum_{n\\ge2}n(n-1)c_nx^{n-2}\\).',
+   '\\[xy\'\'=\\sum_{n\\ge2}n(n-1)c_nx^{n-1},\\quad y\'=\\sum_{n\\ge1}nc_nx^{n-1},\\quad '+a+'xy\'=\\sum_{n\\ge1}'+a+'nc_nx^n,\\quad '+a+'y=\\sum_{n\\ge0}'+a+'c_nx^n\\]',
+   'Con k = n − 1 en las dos primeras: \\(xy\'\'+y\'=\\sum_{k\\ge0}(k+1)^2c_{k+1}x^k\\). Las otras dos: \\(\\sum_{k\\ge0}'+a+'(k+1)c_kx^k\\).',
+   '\\[\\text{Coef. de }x^k:\\ (k+1)\\big[(k+1)c_{k+1}+'+a+'c_k\\big]\\]',
+   'Y \\((k+1)c_{k+1}=(k+1)\\frac{(-'+a+')^{k+1}}{(k+1)!}=\\frac{(-'+a+')^{k+1}}{k!}=-'+a+'c_k\\): el corchete vale 0.']}
+ else if(t==='C3'){const a=pick([1,2,3]);y='\\sum_{n\\ge0}(n+1)'+(a>1?a+'^n':'')+'x^n';eq='(1-'+kk(a)+'x)y\'\'-'+3*a+'y\'=0';I=a===1?'(-1,1)':'\\left(-\\frac1{'+a+'},\\frac1{'+a+'}\\right)';
+  const A=pw(a,'k+2');
+  st=['\\[y\'=\\sum_{n\\ge1}n(n+1)'+(a>1?a+'^n':'')+'x^{n-1},\\qquad y\'\'=\\sum_{n\\ge2}(n+1)n(n-1)'+(a>1?a+'^n':'')+'x^{n-2}\\]',
+   'Llevo todo a \\(x^k\\):',
+   '\\[y\'\'=\\sum_{k\\ge0}(k+3)(k+2)(k+1)'+A+'x^k,\\quad '+kk(a)+'xy\'\'=\\sum_{k\\ge1}(k+2)(k+1)k\\,'+A+'x^k,\\quad '+3*a+'y\'=\\sum_{k\\ge0}3(k+2)(k+1)'+A+'x^k\\]',
+   '\\[\\text{Coef. de }x^k:\\ (k+1)(k+2)'+A+'\\big[(k+3)-k-3\\big]=0\\quad\\forall k\\ge0\\]']}
+ else if(t==='C4'){const a=pick([1,2,3,4]);y='\\sum_{n\\ge0}\\frac{(-1)^n}{'+(a>1?a+'^n\\,':'')+'n!}x^{2n}';eq=kk(a)+'y\'\'+2xy\'+2y=0';I='\\mathbb{R}';
+  st=['Solo hay potencias pares: llamo \\(c_m=\\frac{(-1)^m}{'+(a>1?a+'^m':'')+'m!}\\), coeficiente de \\(x^{2m}\\).',
+   '\\[y\'=\\sum_{m\\ge1}2mc_mx^{2m-1},\\qquad y\'\'=\\sum_{m\\ge1}2m(2m-1)c_mx^{2m-2}\\]',
+   'Todo a \\(x^{2m}\\) (en \\(y\'\'\\) cambio m por m + 1):',
+   '\\['+kk(a)+'y\'\'=\\sum_{m\\ge0}'+kk(a)+'(2m+2)(2m+1)c_{m+1}x^{2m},\\quad 2xy\'=\\sum_{m\\ge0}4mc_mx^{2m},\\quad 2y=\\sum_{m\\ge0}2c_mx^{2m}\\]',
+   '\\[\\text{Coef.}:\\ (2m+1)\\big['+kk(a)+'(2m+2)c_{m+1}+2c_m\\big]\\]',
+   'Y \\('+kk(a)+'(2m+2)c_{m+1}='+kk(a)+'\\cdot2(m+1)\\frac{(-1)^{m+1}}{'+(a>1?a+'^{m+1}':'')+'(m+1)!}=-2c_m\\): el corchete vale 0.']}
+ else{const a=pick([1,2,3,4]);y='\\sum_{n\\ge0}\\frac{'+(a===1?'(-1)^n':'(-'+a+')^n')+'}{(2n)!}x^n';eq='4xy\'\'+2y\'+'+kk(a)+'y=0';I='\\mathbb{R}';
+  st=['Llamo \\(c_n='+'\\frac{'+(a===1?'(-1)^n':'(-'+a+')^n')+'}{(2n)!}\\). Coeficiente de \\(x^k\\) de cada término:',
+   '\\[4xy\'\'\\to4(k+1)k\\,c_{k+1},\\quad 2y\'\\to2(k+1)c_{k+1},\\quad '+kk(a)+'y\\to'+kk(a)+'c_k\\]',
+   '\\[\\text{Suma}:\\ 2(k+1)(2k+1)c_{k+1}+'+kk(a)+'c_k\\]',
+   'Como \\(c_{k+1}=\\frac{-'+kk(a)+'c_k}{(2k+1)(2k+2)}\\): \\(2(k+1)(2k+1)\\cdot\\frac{-'+kk(a)+'c_k}{(2k+1)\\,2(k+1)}+'+kk(a)+'c_k=0\\).']}
+ return{type:2,pts:2,title:'Comprobar que una serie es solución',
+  enun:'Comprueba por sustitución directa que \\[y(x)='+y+'\\] es solución de \\('+eq+'\\) en \\('+I+'\\).',
+  steps:['<b>Derivar término a término</b>, sustituir, correr índices a \\(x^k\\) y ver que cada coeficiente es 0.'].concat(st),
+  ans:'Todos los coeficientes son 0 → por el principio de identidad, y es solución.'}
+}
+
+/* ---------- P3: PVI por series ---------- */
+function solve(b,g,e,z,y0,y1,N=14){const a=[fr(y0),fr(y1)];
+ for(let k=0;k<N;k++){const t1=mul(fr(b*k*(k+1)),a[k+1]),t2=mul(fr(g*k*k+(e-g)*k+z),a[k]);a.push(mul(add(t1,t2),fr(-1,(k+1)*(k+2))))}return a}
+function quadF(A,B,C){/* A k^2+Bk+C, A en {-1,0,1} -> TeX factorizado si se puede, y lista de raíces */
+ if(A===0){if(B===0)return{t:String(C),r:[],c:C,f:true};if(C===0)return{t:(B===1?'':B===-1?'-':B)+'k',r:[0],c:B,f:true};if(C%B===0)return{t:(B===1?'':B===-1?'-':B)+'('+polyT([[1,1],[C/B,0]],'k')+')',r:[-C/B],c:B,f:true};return{t:polyT([[B,1],[C,0]],'k'),r:[],c:null}}
+ const D=B*B-4*A*C;const s=Math.round(Math.sqrt(Math.max(D,0)));if(D>=0&&s*s===D&&(-B+s)%(2*A)===0&&(-B-s)%(2*A)===0){const r1=(-B+s)/(2*A),r2=(-B-s)/(2*A);
+  const f=r=>'('+polyT([[1,1],[-r,0]],'k')+')';return{t:(A<0?'-':'')+(r1===r2?f(r1)+'^2':f(r1)+f(r2)),r:[r1,r2],c:A,f:true}}
+ return{t:polyT([[A,2],[B,1],[C,0]],'k'),r:[],c:null}}
+const akT=m=>m.t==='0'?'':(m.f?(m.t.startsWith('-')?' - '+m.t.slice(1):' + '+m.t)+'\\,a_k':' + ('+m.t+')a_k');
+function genP3(){
+ const v=pick(['V1','V1','V2','V3','V4','V5','V5']);let b=0,g=0,e,z,y0,y1,qs,ansF;
+ if(v==='V1'){g=pick([-1,1]);let m;do{m=pick([2,3,4]);e=ri(-4,4);z=-(g*m*(m-1)+e*m)}while(z===0||Math.abs(z)>24);
+  if(m%2===0){y0=pick([-2,-1,1,2,3]);y1=0}else{y0=0;y1=pick([-2,-1,1,2])}qs=['a) Relación de recurrencia.','b) Solución completa del PVI.']}
+ else if(v==='V2'){const c=pick([1,2,3]),sg=pick([1,-1]);e=-sg*c;z=-sg*c;y0=pick([1,2,3]);y1=0;qs=['a) Relación de recurrencia.','b) Término general de la sucesión de coeficientes.','c) Solución como serie de potencias.'];
+  const num=[y0>1?String(y0):'',sg<0?'(-1)^n':'',(c===3)?'3^n':''].filter(Boolean).join('\\,')||'1';const den=(c===2?'':'2^n\\,')+'n!';
+  const tg='\\frac{'+num+'}{'+den+'}';ansF={tg:'a_{2n}='+tg+',\\ a_{2n+1}=0',y:'y(x)=\\sum_{n=0}^{\\infty}'+tg+'x^{2n}'}}
+ else if(v==='V3'){b=-1;e=1;z=-1;y0=pick([1,2,3]);y1=pick([-1,0,1,2,3]);qs=['a) Relación de recurrencia.','b) Término general.','c) Solución como serie de potencias.'];
+  const A=y0>1?y0:'';ansF={tg:'a_n=\\frac{'+(y0)+'}{n!}\\ (n\\ge2),\\ a_1='+y1,y:'y(x)='+y0+(y1?(y1<0?'-':'+')+(Math.abs(y1)===1?'':Math.abs(y1))+'x':'')+'+'+A+'\\sum_{n=2}^{\\infty}\\frac{x^n}{n!}'+(y1===y0?'='+A+'\\sum_{n=0}^{\\infty}\\frac{x^n}{n!}':'')}}
+ else if(v==='V4'){b=-1;e=-2;z=-2;y0=pick([1,2,3]);y1=y0;qs=['a) Relación de recurrencia.','b) Término general.','c) Solución como serie de potencias.'];
+  ansF={tg:'a_n='+y0+'\\ \\ \\forall n',y:'y(x)='+(y0>1?y0:'')+'\\sum_{n=0}^{\\infty}x^n'}}
+ else{do{b=ri(-1,1);g=ri(-1,1);e=ri(-3,3);z=ri(-4,4)}while((b===0&&g===0&&e===0)||z===0);y0=pick([-1,1,2]);y1=pick([-1,0,1,2]);qs=['a) Relación de recurrencia.','b) Los seis primeros términos de la solución (hasta \\(x^5\\)).']}
+ const a=solve(b,g,e,z,y0,y1);
+ /* EDO en TeX */
+ const lead=(b||g)?'('+polyT([[1,0],[b,1],[g,2]],'x')+')y\'\'':'y\'\'';
+ const t2=e?(e<0?' - ':' + ')+(Math.abs(e)===1?'':Math.abs(e))+'xy\'':'';
+ const t3=(z<0?' - ':' + ')+(Math.abs(z)===1?'':Math.abs(z))+'y';
+ const ode=lead+t2+t3+'=0';
+ /* sumas y corrimientos */
+ const parts=[['y\'\'','\\sum_{n\\ge2}n(n-1)a_nx^{n-2}','\\sum_{k\\ge0}(k+2)(k+1)a_{k+2}x^k',1]];
+ if(b)parts.push(['xy\'\'','\\sum_{n\\ge2}n(n-1)a_nx^{n-1}','\\sum_{k\\ge1}(k+1)k\\,a_{k+1}x^k',b]);
+ if(g)parts.push(['x^2y\'\'','\\sum_{n\\ge2}n(n-1)a_nx^{n}','\\sum_{k\\ge2}k(k-1)a_kx^k',g]);
+ if(e)parts.push(['xy\'','\\sum_{n\\ge1}na_nx^{n}','\\sum_{k\\ge1}k\\,a_kx^k',e]);
+ parts.push(['y','\\sum_{n\\ge0}a_nx^n','\\sum_{k\\ge0}a_kx^k',z]);
+ const cf=c=>c===1?'':c===-1?'-':String(c);
+ const join=(i)=>parts.map((p,j)=>{const c=p[3];const s=(j===0?(c<0?'-':''):(c<0?' - ':' + '))+(Math.abs(c)===1?'':Math.abs(c));return s+p[i]}).join('');
+ const Q=[g,e-g,z];/* coef de a_k: g k^2+(e-g)k+z */
+ const mQ=quadF(-g,-(e-g),-z);/* -Q(k) */
+ let rec,coefEq='(k+2)(k+1)a_{k+2}'+(b?(b<0?' - ':' + ')+'(k+1)k\\,a_{k+1}':'')+(Q.some(x=>x)?' + \\big('+polyT([[g,2],[e-g,1],[z,0]],'k')+'\\big)a_k':'')+'=0';
+ if(!b){let t='a_{k+2}='+(mQ.t.startsWith('-')?'-\\frac{'+mQ.t.slice(1):'\\frac{'+mQ.t)+'}{(k+1)(k+2)}a_k';
+  if(mQ.r.includes(-1)){/* cancelar (k+1) */const other=mQ.r.length===2?(mQ.r[0]===-1?mQ.r[1]:mQ.r[0]):null;
+   const numS=other===null?String(mQ.c):((mQ.c<0?'-':'')+'('+polyT([[1,1],[-other,0]],'k')+')');t+='='+(numS.startsWith('-')?'-\\frac{'+numS.slice(1)+'}{k+2}':'\\frac{'+numS+'}{k+2}')+'a_k'}
+  rec=t}
+ else{const canc=(g-(e-g)+z)===0;/* Q(-1)=0 */
+  if(canc){const d=e-2*g;/* Q=(k+1)(g k + d) */const nb=-b;const tA=(nb===1?'':'-')+'k\\,a_{k+1}';const lin=polyT([[-g,1],[-d,0]],'k');
+   const nl=polyT([[g,1],[d,0]],'k'),one=x=>x==='1'?'':x+'\\,';const tB=lin==='0'?'':(!lin.includes(' ')?(lin.startsWith('-')?' - '+one(lin.slice(1)):' + '+one(lin))+'a_k':(lin.startsWith('-')?' - ('+nl+')a_k':' + ('+lin+')a_k'));
+   rec='a_{k+2}=\\frac{'+(-b===1?'':'-')+'k(k+1)a_{k+1}'+akT(mQ)+'}{(k+1)(k+2)}=\\frac{'+tA+tB+'}{k+2}'}
+  else rec='a_{k+2}=\\frac{'+(-b===1?'':'-')+'k(k+1)a_{k+1}'+akT(mQ)+'}{(k+1)(k+2)}'}
+ /* valores */
+ let last=13;while(last>0&&a[last].n===0)last--;const poly=last<=8;
+ const vals=[];for(let i=2;i<=Math.min(poly?last+2:7,9);i++)vals.push('a_{'+i+'}='+ft(a[i]));
+ const polyStr=(N)=>{const ts=[];for(let i=0;i<=N;i++){const c=a[i];if(c.n===0)continue;const ab=fr(Math.abs(c.n),c.d);const ct=(ab.n===1&&ab.d===1&&i>0)?'':ft(ab);ts.push((c.n<0?'-':'+')+ct+(i===0?'':i===1?'x':'x^{'+i+'}'))}return ts.join(' ').replace(/^\+/,'')||'0'};
+ let ans;
+ if(poly)ans='\\(y(x)='+polyStr(last)+'\\) (la recurrencia se anula: la solución es un polinomio).';
+ else if(ansF)ans='\\('+ansF.tg+'\\) → \\('+ansF.y+'\\)';
+ else ans='\\(y(x)='+polyStr(5)+'+\\cdots\\)';
+ const steps=[
+  '<b>1. Punto ordinario.</b> El coeficiente de \\(y\'\'\\) vale 1 ≠ 0 en x = 0 → x = 0 es punto ordinario: existen dos soluciones en serie \\(y=\\sum_{n\\ge0}a_nx^n\\).',
+  '<b>2. Sustituir</b> \\(y\'=\\sum_{n\\ge1}na_nx^{n-1}\\), \\(y\'\'=\\sum_{n\\ge2}n(n-1)a_nx^{n-2}\\):',
+  '\\['+join(1)+'=0\\]',
+  '<b>3. Correr índices</b> para que todo vaya en \\(x^k\\):',
+  '\\['+join(2)+'=0\\]',
+  (b||g||e)?'Las sumas que empiezan en k = 1 o k = 2 valen 0 en los primeros k (llevan el factor k), así que la ecuación de abajo vale para todo k ≥ 0.':'',
+  '<b>4. Coeficiente de \\(x^k\\) igual a 0</b> (principio de identidad):','\\['+coefEq+'\\]',
+  '<b>5. Recurrencia</b> (k ≥ 0):','\\['+rec+'\\]',
+  '<b>6. Coeficientes</b> con \\(a_0=y(0)='+y0+'\\), \\(a_1=y\'(0)='+y1+'\\):','\\['+vals.join(',\\quad ')+'\\]'
+ ].filter(Boolean);
+ if(ansF&&!poly)steps.push(v==='V2'?'Se ve el patrón: cada paso multiplica por \\(\\frac{'+(-e)+'}{k+2}\\), y con k = 2n − 2 eso da el factorial. Compruébalo metiéndolo en la recurrencia.':v==='V3'?'Patrón: \\(a_n=\\frac{'+y0+'}{n!}\\) desde n = 2. Comprobación: con \\(a_k=\\frac{A}{k!}\\), \\(a_{k+1}=\\frac{A}{(k+1)!}\\) el numerador vale \\(\\frac{A}{k!}\\) y queda \\(\\frac{A}{(k+2)!}\\).':'Patrón: todos iguales; si \\(a_k=a_{k+1}=A\\), la recurrencia da \\(a_{k+2}=\\frac{(k+2)A}{k+2}=A\\).');
+ return{type:3,pts:3.5,title:'PVI por series de potencias',
+  enun:'Resuelve mediante series de potencias centradas en x = 0, con la debida justificación: \\['+ode+',\\qquad y(0)='+y0+',\\ y\'(0)='+y1+'\\]'+qs.join('<br>'),
+  steps,ans,_a:a,_c:{b,g,e,z}}
+}
+
+/* ---------- P4: Fourier ---------- */
+const PS=[{v:1,s:1,t:0,T:'1',Q:'\\frac12',A:'n\\pi x'},{v:2,s:2,t:0,T:'2',Q:'1',A:'\\frac{n\\pi x}{2}'},{v:PI,s:1,t:1,T:'\\pi',Q:'\\frac{\\pi}{2}',A:'nx'},{v:2*PI,s:2,t:1,T:'2\\pi',Q:'\\pi',A:'\\frac{nx}{2}'}];
+const EX={'':{t:'',f:n=>1},E1:{t:'\\left(1-(-1)^n\\right)',f:n=>1-(-1)**n},Em:{t:'\\left((-1)^n-1\\right)',f:n=>(-1)**n-1},Ea:{t:'(-1)^{n+1}',f:n=>-((-1)**n)},Eb:{t:'(-1)^n',f:n=>(-1)**n},
+ Es:{t:'\\operatorname{sen}\\frac{n\\pi}{2}',f:n=>Math.sin(n*PI/2)},Ec:{t:'\\left(1-\\cos\\frac{n\\pi}{2}\\right)',f:n=>1-Math.cos(n*PI/2)}};
+const T=(c,e,b,a,x='')=>({c:typeof c==='object'?c:fr(c),e,b,a,x});
+function termT(tm,P){let N=tm.c.n*Math.pow(P.s,tm.e),D=tm.c.d;const g=gcd(N,D);N/=g;D/=g;const k=P.t*tm.e-tm.b;
+ const num=[],den=[];if(Math.abs(N)!==1)num.push(Math.abs(N));if(k>0)num.push(k===1?'\\pi':'\\pi^{'+k+'}');if(EX[tm.x].t)num.push(EX[tm.x].t);
+ if(D!==1)den.push(D);if(tm.a)den.push(tm.a===1?'n':'n^{'+tm.a+'}');if(k<0)den.push(-k===1?'\\pi':'\\pi^{'+(-k)+'}');
+ const ns=num.join('')||'1';return(N<0?'-':'')+(den.length?'\\frac{'+ns+'}{'+den.join('')+'}':ns)}
+const termV=(tm,P,n)=>tm.c.n/tm.c.d*Math.pow(P.v,tm.e)/Math.pow(PI,tm.b)/Math.pow(n,tm.a)*EX[tm.x].f(n);
+const sumT=(ts,P)=>ts.map((t,i)=>{const s=termT(t,P);return i&&!s.startsWith('-')?'+'+s:s}).join('');
+const FT={
+ T1:k=>({f:(x,p)=>x<0?-k:k,def:P=>'\\begin{cases}'+(-k)+' & -'+P.T+'<x<0\\\\ '+k+' & 0\\le x<'+P.T+'\\end{cases}',par:'impar',why:'para x ∈ (0, p): f(−x) = −'+k+' = −f(x)',jumps:p=>[0,p],
+  a0:null,an:[],bn:[T(2*k,0,1,1,'E1')],st:['\\[b_n=\\frac2p\\int_0^p '+kk(k)+'\\operatorname{sen}\\frac{n\\pi x}{p}dx=\\frac{'+2*k+'}{p}\\left[-\\frac{p}{n\\pi}\\cos\\frac{n\\pi x}{p}\\right]_0^p=\\frac{'+2*k+'}{n\\pi}(1-\\cos n\\pi)\\]']}),
+ T2:k=>({f:(x,p)=>k*x,def:P=>kk(k)+'x,\\quad -'+P.T+'<x<'+P.T,par:'impar',why:'f(−x) = −'+kk(k)+'x = −f(x)',jumps:p=>[p],
+  a0:null,an:[],bn:[T(2*k,1,1,1,'Ea')],st:['Por partes (\\(w=\\frac{n\\pi}{p}\\)): \\(\\int_0^px\\operatorname{sen}(wx)dx=\\left[-\\frac{x\\cos wx}{w}+\\frac{\\operatorname{sen}wx}{w^2}\\right]_0^p=-\\frac{p^2}{n\\pi}(-1)^n\\)','\\[b_n=\\frac{2}{p}\\cdot'+kk(k)+'\\frac{p^2(-1)^{n+1}}{n\\pi}=\\frac{'+2*k+'p(-1)^{n+1}}{n\\pi}\\]']}),
+ T3:k=>({f:(x,p)=>Math.abs(x),def:P=>'|x|,\\quad -'+P.T+'<x<'+P.T,par:'par',why:'f(−x) = |−x| = f(x)',jumps:p=>[],
+  a0:[T(1,1,0,0)],an:[T(2,1,2,2,'Em')],bn:null,st:['\\[a_0=\\frac2p\\int_0^px\\,dx=p\\]','\\[a_n=\\frac2p\\int_0^px\\cos\\frac{n\\pi x}{p}dx=\\frac2p\\left[\\frac{x\\operatorname{sen}wx}{w}+\\frac{\\cos wx}{w^2}\\right]_0^p=\\frac2p\\cdot\\frac{p^2}{n^2\\pi^2}\\left((-1)^n-1\\right)\\]']}),
+ T4:k=>({f:(x,p)=>x*x,def:P=>'x^2,\\quad -'+P.T+'<x<'+P.T,par:'par',why:'f(−x) = (−x)² = f(x)',jumps:p=>[],
+  a0:[T(fr(2,3),2,0,0)],an:[T(4,2,2,2,'Eb')],bn:null,st:['\\[a_0=\\frac2p\\int_0^px^2dx=\\frac{2p^2}{3}\\]','Por partes dos veces: \\(\\int_0^px^2\\cos(wx)dx=\\left[\\frac{x^2\\operatorname{sen}wx}{w}\\right]_0^p-\\frac2w\\int_0^px\\operatorname{sen}(wx)dx=\\frac{2p\\cos(wp)}{w^2}\\)','\\[a_n=\\frac2p\\cdot\\frac{2p\\,p^2(-1)^n}{n^2\\pi^2}=\\frac{4p^2(-1)^n}{n^2\\pi^2}\\]']}),
+ T5:k=>({f:(x,p)=>x<0?0:k,def:P=>'\\begin{cases}0 & -'+P.T+'<x<0\\\\ '+k+' & 0\\le x<'+P.T+'\\end{cases}',par:'ninguna',why:'f(−x) no es ni f(x) ni −f(x)',jumps:p=>[0,p],
+  a0:[T(k,0,0,0)],an:[],bn:[T(k,0,1,1,'E1')],st:['Como f = 0 en (−p, 0), solo se integra en (0, p).','\\[a_0=\\frac1p\\int_0^p'+k+'\\,dx='+k+',\\qquad a_n=\\frac1p\\int_0^p'+kk(k)+'\\cos\\frac{n\\pi x}{p}dx=\\frac{'+k+'}{n\\pi}\\operatorname{sen}(n\\pi)=0\\]','\\[b_n=\\frac1p\\int_0^p'+kk(k)+'\\operatorname{sen}\\frac{n\\pi x}{p}dx=\\frac{'+k+'(1-(-1)^n)}{n\\pi}\\]']}),
+ T6:k=>({f:(x,p)=>x<0?0:x,def:P=>'\\begin{cases}0 & -'+P.T+'<x<0\\\\ x & 0\\le x<'+P.T+'\\end{cases}',par:'ninguna',why:'f(−x) no es ni f(x) ni −f(x)',jumps:p=>[p],
+  a0:[T(fr(1,2),1,0,0)],an:[T(1,1,2,2,'Em')],bn:[T(1,1,1,1,'Ea')],st:['Solo se integra en (0, p), con \\(w=\\frac{n\\pi}p\\):','\\[a_0=\\frac1p\\int_0^px\\,dx=\\frac p2,\\qquad a_n=\\frac1p\\int_0^px\\cos(wx)dx=\\frac1p\\cdot\\frac{p^2((-1)^n-1)}{n^2\\pi^2}\\]','\\[b_n=\\frac1p\\int_0^px\\operatorname{sen}(wx)dx=\\frac1p\\cdot\\frac{p^2(-1)^{n+1}}{n\\pi}\\]']}),
+ T7:k=>({f:(x,p)=>x<0?-p-x:p-x,def:P=>'\\begin{cases}-'+P.T+'-x & -'+P.T+'<x<0\\\\ '+P.T+'-x & 0\\le x<'+P.T+'\\end{cases}',par:'impar',why:'para x ∈ (0, p): f(−x) = −p + x = −(p − x) = −f(x)',jumps:p=>[0],
+  a0:null,an:[],bn:[T(2,1,1,1,'')],st:['\\[b_n=\\frac2p\\int_0^p(p-x)\\operatorname{sen}(wx)dx=\\frac2p\\left[p\\cdot\\frac{p(1-(-1)^n)}{n\\pi}-\\frac{p^2(-1)^{n+1}}{n\\pi}\\right]=\\frac{2p}{n\\pi}\\]','Los \\((-1)^n\\) se cancelan: \\(1-(-1)^n+(-1)^n=1\\).']}),
+ T8:k=>({f:(x,p)=>x<-p/2?0:x<0?-k:x<p/2?k:0,def:P=>'\\begin{cases}0 & -'+P.T+'<x<-'+P.Q+'\\\\ '+(-k)+' & -'+P.Q+'\\le x<0\\\\ '+k+' & 0\\le x<'+P.Q+'\\\\ 0 & '+P.Q+'\\le x<'+P.T+'\\end{cases}',par:'impar',why:'f(−x) = −f(x) en cada tramo',jumps:p=>[0,p/2],
+  a0:null,an:[],bn:[T(2*k,0,1,1,'Ec')],st:['Solo hay que integrar en (0, p/2), donde f = '+k+':','\\[b_n=\\frac2p\\int_0^{p/2}'+kk(k)+'\\operatorname{sen}\\frac{n\\pi x}{p}dx=\\frac{'+2*k+'}{p}\\cdot\\frac{p}{n\\pi}\\left(1-\\cos\\frac{n\\pi}{2}\\right)\\]']}),
+ T9:k=>({f:(x,p)=>x<-p/2?-p/2:x<p/2?x:p/2,def:P=>'\\begin{cases}-'+P.Q+' & -'+P.T+'<x<-'+P.Q+'\\\\ x & -'+P.Q+'\\le x<'+P.Q+'\\\\ '+P.Q+' & '+P.Q+'\\le x<'+P.T+'\\end{cases}',par:'impar',why:'f(−x) = −f(x) en cada tramo (es continua en (−p, p))',jumps:p=>[p],
+  a0:null,an:[],bn:[T(2,1,2,2,'Es'),T(1,1,1,1,'Ea')],st:['Con q = p/2 y \\(w=\\frac{n\\pi}{p}\\):','\\[b_n=\\frac2p\\left[\\int_0^{q}x\\operatorname{sen}(wx)dx+q\\int_q^p\\operatorname{sen}(wx)dx\\right]\\]','\\[\\int_0^{q}x\\operatorname{sen}(wx)dx=-\\frac{p^2}{2n\\pi}\\cos\\frac{n\\pi}{2}+\\frac{p^2}{n^2\\pi^2}\\operatorname{sen}\\frac{n\\pi}{2},\\qquad q\\int_q^p\\operatorname{sen}(wx)dx=\\frac{p^2}{2n\\pi}\\left(\\cos\\frac{n\\pi}{2}-(-1)^n\\right)\\]','Los términos en \\(\\cos\\frac{n\\pi}{2}\\) se cancelan (igual que en el examen de enero).']}),
+ T10:k=>({f:(x,p)=>Math.abs(x)<p/2?k:0,def:P=>'\\begin{cases}0 & -'+P.T+'<x<-'+P.Q+'\\\\ '+k+' & -'+P.Q+'\\le x<'+P.Q+'\\\\ 0 & '+P.Q+'\\le x<'+P.T+'\\end{cases}',par:'par',why:'f(−x) = f(x)',jumps:p=>[p/2],
+  a0:[T(k,0,0,0)],an:[T(2*k,0,1,1,'Es')],bn:null,st:['\\[a_0=\\frac2p\\int_0^{p/2}'+k+'\\,dx='+k+'\\]','\\[a_n=\\frac2p\\int_0^{p/2}'+kk(k)+'\\cos\\frac{n\\pi x}{p}dx=\\frac{'+2*k+'}{p}\\cdot\\frac{p}{n\\pi}\\operatorname{sen}\\frac{n\\pi}{2}\\]']}),
+ T11:k=>({f:(x,p)=>p-Math.abs(x),def:P=>P.T+'-|x|,\\quad -'+P.T+'<x<'+P.T,par:'par',why:'f(−x) = p − |x| = f(x)',jumps:p=>[],
+  a0:[T(1,1,0,0)],an:[T(2,1,2,2,'E1')],bn:null,st:['\\[a_0=\\frac2p\\int_0^p(p-x)dx=p\\]','Como \\(\\int_0^p\\cos(wx)dx=0\\): \\(a_n=\\frac2p\\int_0^p(p-x)\\cos(wx)dx=-\\frac2p\\int_0^px\\cos(wx)dx=-\\frac2p\\cdot\\frac{p^2((-1)^n-1)}{n^2\\pi^2}\\)']})
+};
+function genP4(){
+ const key=pick(Object.keys(FT)),k=pick([1,2,3]),P=pick(PS),o=FT[key](k),p=P.v;
+ const g=x=>{const w=((x+p)%(2*p)+2*p)%(2*p)-p;return o.f(w,p)};
+ const lim=x=>(g(x-1e-9)+g(x+1e-9))/2;
+ const js=o.jumps(p);let x1=js.length?pick(js):p;x1+=2*p*pick([0,1,-1]);
+ let x2;do{x2=pick([1,1,3,-1,-3,2,-2].map(r=>r*p/4));}while(js.some(j=>Math.abs(Math.abs(x2)-j)<1e-9));x2+=2*p*pick([1,2,-1]);
+ const a0v=o.a0?o.a0.map(t=>({...t,c:mul(t.c,fr(1,2))})):null;
+ const parts=[];if(a0v)parts.push(sumT(a0v,P));
+ const anT=o.an&&o.an.length?sumT(o.an,P):null,bnT=o.bn&&o.bn.length?sumT(o.bn,P):null;
+ const wrapB=(s,l)=>l>1?'\\left['+s+'\\right]':s;
+ let inner=[];if(anT)inner.push(wrapB(anT,o.an.length)+'\\cos'+(P.A.startsWith('\\frac')?P.A:'('+P.A+')'));if(bnT)inner.push(wrapB(bnT,o.bn.length)+'\\operatorname{sen}'+(P.A.startsWith('\\frac')?P.A:'('+P.A+')'));
+ const ser='f(x)\\sim '+(parts.length?parts[0]+'+':'')+'\\sum_{n=1}^{\\infty}'+(inner.length>1?'\\left['+inner.join('+')+'\\right]':inner[0]);
+ const parT=o.par==='par'?'<b>par</b>: \\(b_n=0\\), solo cosenos; \\(a_0=\\frac2p\\int_0^pf\\), \\(a_n=\\frac2p\\int_0^pf\\cos\\frac{n\\pi x}{p}dx\\).':o.par==='impar'?'<b>impar</b>: \\(a_0=a_n=0\\), solo senos; \\(b_n=\\frac2p\\int_0^pf\\operatorname{sen}\\frac{n\\pi x}{p}dx\\).':'<b>ni par ni impar</b>: hay que calcular \\(a_0\\), \\(a_n\\) y \\(b_n\\) con las fórmulas completas \\(\\frac1p\\int_{-p}^{p}\\).';
+ const res=[];res.push('a_0='+(o.a0?sumT(o.a0,P):'0'));res.push('a_n='+(anT||'0'));res.push('b_n='+(bnT||'0'));
+ const xT=x=>valT(x);
+ const why1=Math.abs(g(x1-1e-9)-g(x1+1e-9))>1e-9?'salto: media de \\('+valT(g(x1-1e-9))+'\\) y \\('+valT(g(x1+1e-9))+'\\)':'continua ahí';
+ const red=x=>{const m=Math.round(x/(2*p));return m?'\\('+xT(x)+(m>0?'-':'+')+(Math.abs(m)===1?'':Math.abs(m)+'\\cdot')+(P.t?'('+valT(2*p)+')':valT(2*p))+'='+xT(x-2*m*p)+'\\)':''};
+ const steps=[
+  '<b>a) Paridad.</b> '+o.why+' → '+parT,
+  '<b>b) Coeficientes</b> (en general para p, luego se sustituye p = \\('+P.T+'\\)):'].concat(o.st).concat([
+  'Con p = \\('+P.T+'\\), \\(\\frac{n\\pi x}{p}='+P.A+'\\):','\\['+res.join(',\\qquad ')+'\\]',
+  '<b>c) Serie:</b>','\\['+ser+'\\]',
+  '<b>d) Convergencia.</b> Periodo \\(T=2p='+valT(2*p)+'\\). La gráfica en \\((-'+valT(3*p).replace(/^-/,'')+','+valT(3*p)+')\\) repite tres veces el dibujo de (−p, p); en cada salto la serie vale el punto medio.',
+  'x = \\('+xT(x1)+'\\): '+(red(x1)?red(x1)+'; ':'')+why1+' → \\(S='+valT(lim(x1))+'\\).',
+  'x = \\('+xT(x2)+'\\): '+red(x2)+'; f es continua ahí → \\(S=f('+xT(x2-2*Math.round(x2/(2*p))*p)+')='+valT(lim(x2))+'\\).']);
+ return{type:4,pts:3.5,title:'Serie de Fourier',
+  enun:'Sea f la función definida en \\((-'+P.T+','+P.T+')\\) por \\[f(x)='+o.def(P)+'\\] a) Esboza la gráfica de f e indica si es par, impar o ninguna de las dos. b) Calcula \\(a_0\\), \\(a_n\\) y \\(b_n\\). c) Escribe la serie de Fourier de f. d) Representa la función a la que converge la serie en \\((-'+valT(3*p).replace(/^-/,'')+','+valT(3*p)+')\\), indica su periodo y su valor en x = \\('+xT(x1)+'\\) y x = \\('+xT(x2)+'\\).',
+  steps,ans:'\\(T='+valT(2*p)+'\\), \\(S('+xT(x1)+')='+valT(lim(x1))+'\\), \\(S('+xT(x2)+')='+valT(lim(x2))+'\\)',
+  _f:o,_P:P,_k:k,_key:key}
+}
+return{genP1,genP2,genP3,genP4,termV,solve,valT,fr,PS,FT,EX};
+})();
+
+{
+const $=id=>document.getElementById(id);
+const tset=el=>{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{})};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const GEN=[G.genP1,G.genP2,G.genP3,G.genP4];
+let exam=[],grades=[null,null,null,null],num=store.get('m3num',0);
+const stepHTML=s=>s.startsWith('\\[')?'<div class="mj">'+s+'</div>':'<p>'+s+'</p>';
+function card(q,i){
+ const pts=q.pts,half=pts/2;
+ return `<article class="ex pq" id="pq${i}"><header><span class="num">Problema ${i+1}</span><h3>${q.title}</h3><span class="pts">${String(pts).replace('.',',')} ${pts===1?'punto':'puntos'}</span><button class="btn sm" data-re="${i}" type="button">Otro parecido</button></header>
+ <div class="enun">${q.enun}</div>
+ <details><summary>Ver solución paso a paso</summary><div class="sol">${q.steps.map(stepHTML).join('')}<p class="res"><b>Resultado:</b> ${q.ans}</p></div></details>
+ <div class="grade" role="group" aria-label="Autocorrección del problema ${i+1}"><span>¿Cómo te ha salido?</span>
+  <button class="btn sm" data-g="${i}" data-v="${pts}" type="button">Perfecto · ${String(pts).replace('.',',')}</button><button class="btn sm" data-g="${i}" data-v="${half}" type="button">A medias · ${String(half).replace('.',',')}</button><button class="btn sm" data-g="${i}" data-v="0" type="button">Mal · 0</button></div></article>`}
+function newExam(){num++;store.set('m3num',num);exam=GEN.map(f=>f());grades=[null,null,null,null];
+ $('examNo').textContent='Examen nº '+num;$('exam').innerHTML=exam.map(card).join('');paintNota();tset($('exam'))}
+function regen(i){exam[i]=GEN[i]();grades[i]=null;const el=$('pq'+i);el.outerHTML=card(exam[i],i);paintNota();tset($('pq'+i))}
+function paintNota(){const done=grades.filter(g=>g!==null).length,tot=grades.reduce((s,g)=>s+(g||0),0);
+ $('nota').textContent=done?String(Math.round(tot*100)/100).replace('.',','):'–';$('notaHint').textContent=done===4?'Guárdala para seguir tu evolución.':'Corrige los 4 problemas con la solución y puntúate.';
+ $('saveNota').disabled=done!==4;
+ document.querySelectorAll('[data-g]').forEach(b=>{const i=+b.dataset.g;b.setAttribute('aria-pressed',grades[i]===+b.dataset.v?'true':'false')})}
+function paintHist(){const h=store.get('m3notas',[]);const el=$('hist');if(!h.length){el.innerHTML='<span class="note">Aún no has guardado notas.</span>';return}
+ const last=h.slice(-8);const avg=h.slice(-5).reduce((s,x)=>s+x.n,0)/Math.min(5,h.length);
+ el.innerHTML='<span class="note">Media de los últimos '+Math.min(5,h.length)+': <b>'+avg.toFixed(1).replace('.',',')+'</b></span>'+last.map(x=>`<span class="chip ${x.n>=9?'top':x.n>=5?'ok':'ko'}">${x.d} · ${String(x.n).replace('.',',')}</span>`).join('')}
+$('exam').addEventListener('click',e=>{const r=e.target.closest('[data-re]');if(r){regen(+r.dataset.re);return}
+ const b=e.target.closest('[data-g]');if(b){const i=+b.dataset.g;grades[i]=+b.dataset.v;paintNota()}});
+$('newExam').addEventListener('click',()=>{newExam();$('examen').scrollIntoView({behavior:'smooth',block:'start'})});
+$('saveNota').addEventListener('click',()=>{const h=store.get('m3notas',[]);const d=new Date();const tot=grades.reduce((s,g)=>s+(g||0),0);
+ h.push({n:Math.round(tot*100)/100,d:d.getDate()+'/'+(d.getMonth()+1)});store.set('m3notas',h);$('saveNota').disabled=true;$('notaHint').textContent='Guardada. Pulsa «Nuevo examen» para otro.';paintHist()});
+newExam();paintHist();
+/* pestañas de Aprende */
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));
+ document.querySelectorAll('.tp').forEach(p=>p.hidden=p.id!==b.dataset.tab)}));
 }
 </script>
 </body>
